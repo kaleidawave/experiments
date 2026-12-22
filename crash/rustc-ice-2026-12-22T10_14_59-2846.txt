@@ -1,0 +1,66 @@
+thread 'rustc' panicked at /rustc-dev/3ef0c22cdb86ac42dc6b8f0f1ec36857daa6f2a1/compiler/rustc_expand/src/proc_macro_server.rs:452:31:
+no diagnostic has a message
+stack backtrace:
+   0:        0x1093b0768 - <std[d77239f6e7516543]::backtrace::Backtrace>::create
+   1:        0x10707390c - std[d77239f6e7516543]::panicking::update_hook::<alloc[e9864297cf86ead5]::boxed::Box<rustc_driver_impl[40dada60a1fd7fc4]::install_ice_hook::{closure#1}>>::{closure#0}
+   2:        0x1093c46e4 - std[d77239f6e7516543]::panicking::panic_with_hook
+   3:        0x1093a41cc - std[d77239f6e7516543]::panicking::panic_handler::{closure#0}
+   4:        0x10939b500 - std[d77239f6e7516543]::sys::backtrace::__rust_end_short_backtrace::<std[d77239f6e7516543]::panicking::panic_handler::{closure#0}, !>
+   5:        0x1093a5c1c - __rustc[b41569b7287658e4]::rust_begin_unwind
+   6:        0x1094aa928 - core[8af54b9206d903e9]::panicking::panic_fmt
+   7:        0x1094aa5c8 - core[8af54b9206d903e9]::option::expect_failed
+   8:        0x10715bbac - rustc_expand[fd91a99b8f742b9]::proc_macro_server::cancel_diags_into_string
+   9:        0x10719cc9c - <rustc_expand[fd91a99b8f742b9]::proc_macro_server::Rustc as rustc_proc_macro[415a7d16d26da0e2]::bridge::server::Server>::ts_from_str
+  10:        0x107152ec0 - <rustc_proc_macro[415a7d16d26da0e2]::bridge::server::Dispatcher<rustc_expand[fd91a99b8f742b9]::proc_macro_server::Rustc>>::dispatch
+  11:        0x107127850 - <rustc_proc_macro[415a7d16d26da0e2]::bridge::closure::Closure as core[8af54b9206d903e9]::convert::From<&mut _>>::from::call::<<rustc_proc_macro[415a7d16d26da0e2]::bridge::server::MaybeCrossThread as rustc_proc_macro[415a7d16d26da0e2]::bridge::server::ExecutionStrategy>::run_bridge_and_client<rustc_expand[fd91a99b8f742b9]::proc_macro_server::Rustc>::{closure#1}>
+  12:        0x111b534c8 - <proc_macro[67a5374958edadb1]::bridge::closure::Closure>::call
+                               at /rustc/3ef0c22cdb86ac42dc6b8f0f1ec36857daa6f2a1/library/proc_macro/src/bridge/closure.rs:30:9
+  13:        0x111b534c8 - <proc_macro[67a5374958edadb1]::bridge::Methods>::ts_from_str::{closure#0}
+                               at /rustc/3ef0c22cdb86ac42dc6b8f0f1ec36857daa6f2a1/library/proc_macro/src/bridge/client.rs:126:43
+  14:        0x111b534c8 - <proc_macro[67a5374958edadb1]::bridge::client::Bridge>::with::<core[8af54b9206d903e9]::result::Result<proc_macro[67a5374958edadb1]::bridge::client::TokenStream, alloc[e9864297cf86ead5]::string::String>, <proc_macro[67a5374958edadb1]::bridge::Methods>::ts_from_str::{closure#0}>::{closure#0}
+                               at /rustc/3ef0c22cdb86ac42dc6b8f0f1ec36857daa6f2a1/library/proc_macro/src/bridge/client.rs:204:13
+  15:        0x111b534c8 - proc_macro[67a5374958edadb1]::bridge::client::state::with::<core[8af54b9206d903e9]::result::Result<proc_macro[67a5374958edadb1]::bridge::client::TokenStream, alloc[e9864297cf86ead5]::string::String>, <proc_macro[67a5374958edadb1]::bridge::client::Bridge>::with<core[8af54b9206d903e9]::result::Result<proc_macro[67a5374958edadb1]::bridge::client::TokenStream, alloc[e9864297cf86ead5]::string::String>, <proc_macro[67a5374958edadb1]::bridge::Methods>::ts_from_str::{closure#0}>::{closure#0}>
+                               at /rustc/3ef0c22cdb86ac42dc6b8f0f1ec36857daa6f2a1/library/proc_macro/src/bridge/client.rs:193:9
+  16:        0x111b534c8 - <proc_macro[67a5374958edadb1]::bridge::client::Bridge>::with::<core[8af54b9206d903e9]::result::Result<proc_macro[67a5374958edadb1]::bridge::client::TokenStream, alloc[e9864297cf86ead5]::string::String>, <proc_macro[67a5374958edadb1]::bridge::Methods>::ts_from_str::{closure#0}>
+                               at /rustc/3ef0c22cdb86ac42dc6b8f0f1ec36857daa6f2a1/library/proc_macro/src/bridge/client.rs:199:9
+  17:        0x111b534c8 - <proc_macro[67a5374958edadb1]::bridge::Methods>::ts_from_str
+                               at /rustc/3ef0c22cdb86ac42dc6b8f0f1ec36857daa6f2a1/library/proc_macro/src/bridge/client.rs:119:17
+  18:        0x111b534c8 - <proc_macro[67a5374958edadb1]::TokenStream as core[8af54b9206d903e9]::str::traits::FromStr>::from_str
+                               at /rustc/3ef0c22cdb86ac42dc6b8f0f1ec36857daa6f2a1/library/proc_macro/src/lib.rs:347:29
+  19:        0x111b50a24 - <str>::parse::<proc_macro[67a5374958edadb1]::TokenStream>
+  20:        0x111b50cc8 - myprocmacro[63cc7854d70f43c5]::make_answer
+  21:        0x111b51d6c - <myprocmacro[63cc7854d70f43c5]::make_answer as core[8af54b9206d903e9]::ops::function::FnOnce<(proc_macro[67a5374958edadb1]::TokenStream,)>>::call_once
+  22:        0x111b517cc - proc_macro[67a5374958edadb1]::bridge::client::run_client::<proc_macro[67a5374958edadb1]::TokenStream, myprocmacro[63cc7854d70f43c5]::make_answer>::{closure#0}::{closure#0}
+  23:        0x111b518d8 - proc_macro[67a5374958edadb1]::bridge::client::state::set::<proc_macro[67a5374958edadb1]::TokenStream, proc_macro[67a5374958edadb1]::bridge::client::run_client<proc_macro[67a5374958edadb1]::TokenStream, myprocmacro[63cc7854d70f43c5]::make_answer>::{closure#0}::{closure#0}>
+  24:        0x111b516e0 - proc_macro[67a5374958edadb1]::bridge::client::run_client::<proc_macro[67a5374958edadb1]::TokenStream, myprocmacro[63cc7854d70f43c5]::make_answer>::{closure#0}
+  25:        0x111b51978 - <core[8af54b9206d903e9]::panic::unwind_safe::AssertUnwindSafe<proc_macro[67a5374958edadb1]::bridge::client::run_client<proc_macro[67a5374958edadb1]::TokenStream, myprocmacro[63cc7854d70f43c5]::make_answer>::{closure#0}> as core[8af54b9206d903e9]::ops::function::FnOnce<()>>::call_once
+  26:        0x111b50d90 - std[d77239f6e7516543]::panicking::catch_unwind::do_call::<core[8af54b9206d903e9]::panic::unwind_safe::AssertUnwindSafe<proc_macro[67a5374958edadb1]::bridge::client::run_client<proc_macro[67a5374958edadb1]::TokenStream, myprocmacro[63cc7854d70f43c5]::make_answer>::{closure#0}>, proc_macro[67a5374958edadb1]::TokenStream>
+  27:        0x111b51834 - ___rust_try
+  28:        0x111b51464 - proc_macro[67a5374958edadb1]::bridge::client::run_client::<proc_macro[67a5374958edadb1]::TokenStream, myprocmacro[63cc7854d70f43c5]::make_answer>
+  29:        0x111b5155c - <proc_macro[67a5374958edadb1]::bridge::client::Client>::expand1::<myprocmacro[63cc7854d70f43c5]::make_answer>::{closure#0}
+  30:        0x111b50c7c - proc_macro[67a5374958edadb1]::bridge::selfless_reify::reify_to_extern_c_fn_hrt_bridge::wrapper::<proc_macro[67a5374958edadb1]::bridge::buffer::Buffer, <proc_macro[67a5374958edadb1]::bridge::client::Client>::expand1<myprocmacro[63cc7854d70f43c5]::make_answer>::{closure#0}>
+  31:        0x10712b854 - <rustc_proc_macro[415a7d16d26da0e2]::bridge::server::MaybeCrossThread as rustc_proc_macro[415a7d16d26da0e2]::bridge::server::ExecutionStrategy>::run_bridge_and_client::<rustc_expand[fd91a99b8f742b9]::proc_macro_server::Rustc>
+  32:        0x107109344 - <rustc_proc_macro[415a7d16d26da0e2]::bridge::client::Client>::run1::<rustc_expand[fd91a99b8f742b9]::proc_macro_server::Rustc, rustc_proc_macro[415a7d16d26da0e2]::bridge::server::MaybeCrossThread>
+  33:        0x10717200c - <rustc_expand[fd91a99b8f742b9]::proc_macro::BangProcMacro as rustc_expand[fd91a99b8f742b9]::base::BangProcMacro>::expand
+  34:        0x107142260 - <rustc_expand[fd91a99b8f742b9]::expand::MacroExpander>::expand_invoc
+  35:        0x10714b558 - <rustc_expand[fd91a99b8f742b9]::expand::MacroExpander>::fully_expand_fragment
+  36:        0x107141e84 - <rustc_expand[fd91a99b8f742b9]::expand::MacroExpander>::expand_crate
+  37:        0x1079a651c - rustc_interface[e01750a57e5432ec]::passes::configure_and_expand
+  38:        0x1079a9338 - rustc_interface[e01750a57e5432ec]::passes::resolver_for_lowering_raw
+  39:        0x1089052d8 - rustc_query_impl[82c9d45374645e84]::query_vtables::resolver_for_lowering_raw::invoke_provider_fn::__rust_begin_short_backtrace
+  40:        0x10873d548 - rustc_query_impl[82c9d45374645e84]::execution::try_execute_query::<rustc_middle[fb79f9fd314003ea]::query::caches::SingleCache<rustc_middle[fb79f9fd314003ea]::query::erase::ErasedData<[u8; 24usize]>>, true>
+  41:        0x10890524c - rustc_query_impl[82c9d45374645e84]::query_vtables::resolver_for_lowering_raw::execute_query_incr::__rust_end_short_backtrace
+  42:        0x1070603d0 - rustc_interface[e01750a57e5432ec]::passes::create_and_enter_global_ctxt::<core[8af54b9206d903e9]::option::Option<rustc_interface[e01750a57e5432ec]::queries::Linker>, rustc_driver_impl[40dada60a1fd7fc4]::compiler_entrypoint::{closure#0}::{closure#1}>
+  43:        0x1070762dc - rustc_interface[e01750a57e5432ec]::interface::run_compiler::<(), rustc_driver_impl[40dada60a1fd7fc4]::compiler_entrypoint::{closure#0}>::{closure#2}
+  44:        0x107064904 - std[d77239f6e7516543]::sys::backtrace::__rust_begin_short_backtrace::<rustc_interface[e01750a57e5432ec]::util::run_in_thread_with_globals<rustc_interface[e01750a57e5432ec]::util::run_in_thread_pool_with_globals<rustc_interface[e01750a57e5432ec]::interface::run_compiler<(), rustc_driver_impl[40dada60a1fd7fc4]::compiler_entrypoint::{closure#0}>::{closure#2}, ()>::{closure#0}, ()>::{closure#0}::{closure#0}, ()>
+  45:        0x10707a4d0 - <std[d77239f6e7516543]::thread::lifecycle::spawn_unchecked<rustc_interface[e01750a57e5432ec]::util::run_in_thread_with_globals<rustc_interface[e01750a57e5432ec]::util::run_in_thread_pool_with_globals<rustc_interface[e01750a57e5432ec]::interface::run_compiler<(), rustc_driver_impl[40dada60a1fd7fc4]::compiler_entrypoint::{closure#0}>::{closure#2}, ()>::{closure#0}, ()>::{closure#0}::{closure#0}, ()>::{closure#1} as core[8af54b9206d903e9]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+  46:        0x1093cf570 - <std[d77239f6e7516543]::sys::thread::unix::Thread>::new::thread_start
+  47:        0x182aa0ce4 - __pthread_exit
+
+
+rustc version: 1.102.0-nightly (3ef0c22cd 2026-11-11)
+platform: aarch64-apple-darwin
+
+query stack during panic:
+#0 [resolver_for_lowering_raw] getting the resolver for lowering
+end of query stack

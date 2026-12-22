@@ -1,0 +1,10 @@
+[package]
+name = "myprocmacro"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "macro.rs"
+proc-macro = true
+
+[dependencies]
