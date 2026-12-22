@@ -1,7 +1,7 @@
 use myprocmacro::make_answer;
 
 pub fn add(left: u64, right: u64) -> u64 {
-    left + make_answer!()
+    make_answer!()()
 }
 
 #[cfg(test)]
